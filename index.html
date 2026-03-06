@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>효녀 프로젝트</title>
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #fff0f5;
+            font-family: 'Apple SD Gothic Neo', sans-serif;
+            overflow: hidden;
+            text-align: center;
+        }
+        /* 사진 스타일 */
+        #statusImg {
+            width: 280px;
+            height: auto;
+            border-radius: 20px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+            transition: transform 0.3s ease;
+        }
+        h1 {
+            color: #d63384;
+            line-height: 1.5;
+            margin-bottom: 50px;
+            min-height: 80px;
+        }
+        .container {
+            position: relative;
+            width: 100%;
+            max-width: 400px;
+            height: 100px;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+        button {
+            padding: 15px 35px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            border: none;
+            border-radius: 50px;
+            font-weight: bold;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        #yesBtn {
+            background-color: #ff69b4;
+            color: white;
+            z-index: 10;
+        }
+        #noBtn {
+            background-color: #adb5bd;
+            color: white;
+            position: absolute;
+            left: 55%;
+        }
+    </style>
+</head>
+<body>
+
+    <img id="statusImg" src="01.jpg" alt="기다려주세요">
+
+    <h1 id="questionText">효년이 효녀 될 때까지<br>기다려주시겠어요?</h1>
+
+    <div id="buttonContainer" class="container">
+        <button id="yesBtn" onclick="sayYes()">Yes</button>
+        <button id="noBtn" onmouseover="moveButton()">No</button>
+    </div>
+
+    <script>
+        // 1. No 버튼이 마우스를 피해 도망다니는 함수
+        function moveButton() {
+            const btn = document.getElementById('noBtn');
+            // 화면 안에서만 움직이도록 여유 공간 확보
+            const x = Math.random() * (window.innerWidth - btn.offsetWidth - 20);
+            const y = Math.random() * (window.innerHeight - btn.offsetHeight - 20);
+            
+            btn.style.left = x + 'px';
+            btn.style.top = y + 'px';
+            btn.style.position = 'fixed';
+        }
+
+        // 2. Yes 버튼 클릭 시 사진과 문구 변경
+        function sayYes() {
+            // 사진을 02.jpg로 변경
+            document.getElementById('statusImg').src = '02.jpg';
+            
+            // 질문 텍스트 변경
+            document.getElementById('questionText').innerHTML = "💖 조만간입니다 💖<br><span style='font-size: 0.8em; color: #ff85a2;'>사랑해요 엄마 아빠!</span>";
+            
+            // 버튼들 숨기기
+            document.getElementById('buttonContainer').style.display = 'none';
+            
+            // 축하 효과 (살짝 커지는 애니메이션)
+            document.getElementById('statusImg').style.transform = 'scale(1.1)';
+        }
+    </script>
+</body>
+</html>
